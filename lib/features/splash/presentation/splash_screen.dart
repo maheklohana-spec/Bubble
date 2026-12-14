@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:bubble/core/widgets/bubble_logo.dart';
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final type = Theme.of(context).textTheme;
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BubbleLogo(),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Bubble', style: type.displayMedium),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  "Someone's always with you.",
+                  textAlign: TextAlign.center,
+                  style: type.bodyLarge,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
