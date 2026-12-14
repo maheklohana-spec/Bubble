@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:bubble/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:bubble/features/safety/repositories/safety_repository.dart';
+
+void main() {
+  test('SMS drafts cannot inject recipients', () {
+    expect(
+      () => SosService.draft('+123456789,123456789', 'hi'),
+      throwsFormatException,
+    );
+    expect(
+      SosService.draft('+123456789', 'a & b').queryParameters['body'],
+      'a & b',
+    );
+  });
+  for (final width in [320.0, 390.0]) {
+    testWidgets('Guest routes at $width', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 660);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(home: DashboardScreen(name: 'Rose')),
+      );
+      expect(find.text('Hello, Rose'), findsOneWidget);
+      Future<void> tap(String label) async {
+        final item = find.text(label);
+        await tester.ensureVisible(item);
+        await tester.pumpAndSettle();
+        await tester.tap(item);
+        await tester.pumpAndSettle();
+      }
+
+      for (final entry in {
+        'Options': 'Emergency options',
+        'Twinning': 'Twin connections',
+        'Walk With Me': 'Device timer',
+        'Trusted Contacts': 'Save contact',
+        'Fake Call': 'Simulated incoming call',
+        'NCII Protection': 'Private incident notes',
+      }.entries) {
+        await tap(entry.key);
+        expect(find.text(entry.value), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+      await tap('Resources');
+      expect(find.text('StopNCII.org'), findsOneWidget);
+      await tap('Profile');
+      expect(find.text('Rose'), findsOneWidget);
+      await tap('Home');
+      expect(find.text('Hello, Rose'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}
