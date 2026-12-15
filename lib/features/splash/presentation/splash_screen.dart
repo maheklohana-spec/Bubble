@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:bubble/core/widgets/bubble_logo.dart';
+import 'package:bubble/core/theme/bubble_theme.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -15,14 +16,19 @@ class SplashScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const BubbleLogo(),
+                const CircleAvatar(
+                  radius: 88,
+                  backgroundColor: BubbleTheme.blush,
+                  child: BubbleLogo(size: 146),
+                ),
+                const SizedBox(height: 24),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text('Bubble', style: type.displayMedium),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  "Someone's always with you.",
+                  'A little space for your safety.',
                   textAlign: TextAlign.center,
                   style: type.bodyLarge,
                 ),

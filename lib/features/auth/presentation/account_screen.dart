@@ -165,7 +165,7 @@ class _AccountScreenState extends State<AccountScreen> {
     };
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: BubbleTheme.blush,
+        backgroundColor: BubbleTheme.paper,
         foregroundColor: BubbleTheme.plum,
         title: const Row(
           mainAxisSize: MainAxisSize.min,
@@ -183,7 +183,7 @@ class _AccountScreenState extends State<AccountScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
               child: Form(
                 key: _form,
                 onChanged: () {

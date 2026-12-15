@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:bubble/core/theme/bubble_theme.dart';
 import 'package:bubble/core/widgets/bubble_logo.dart';
 import '../models/safety_tool.dart';
+import 'happy_thoughts_card.dart';
 
 const _plum = BubbleTheme.plum;
 const _muted = Color(0xff70455d);
@@ -118,6 +119,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       _Title(name.isEmpty ? 'Hello, guest' : 'Hello, $name'),
                       const SizedBox(height: 16),
                       const _EmergencyPreview(),
+                      const SizedBox(height: 16),
+                      const HappyThoughtsCard(),
                       const SizedBox(height: 24),
                       const Text(
                         'Explore Bubble',

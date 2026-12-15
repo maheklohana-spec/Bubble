@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../core/services/platform.dart';
+import '../../core/theme/bubble_theme.dart';
 import 'repositories/safety_repository.dart';
 
 enum Mode { contacts, sos, walk, twin }
@@ -145,7 +146,13 @@ class _SafetyState extends State<SafetyScreen> {
       );
   Widget heading(String s) => Padding(
     padding: const EdgeInsets.only(top: 14, bottom: 8),
-    child: Text(s, style: Theme.of(context).textTheme.titleLarge),
+    child: Text(
+      s,
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+        color: BubbleTheme.plum,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
   );
   Future<bool> confirm(String text) async =>
       await showDialog<bool>(
@@ -194,7 +201,24 @@ class _SafetyState extends State<SafetyScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(p['name'], style: Theme.of(context).textTheme.titleMedium),
+          Row(
+            children: [
+              const CircleAvatar(
+                backgroundColor: BubbleTheme.blush,
+                child: Icon(Icons.person_outline, color: BubbleTheme.plum),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  p['name'],
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700, color: BubbleTheme.plum,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Text(p['phone']),
           if (mode == Mode.contacts) ...[
             action(
@@ -363,6 +387,7 @@ class _SafetyState extends State<SafetyScreen> {
     final contacts = mode != Mode.twin;
     final walk = mode == Mode.walk;
     return Scaffold(
+      backgroundColor: BubbleTheme.paper,
       appBar: AppBar(
         title: Text(switch (mode) {
           Mode.sos => 'Emergency options',
@@ -377,8 +402,10 @@ class _SafetyState extends State<SafetyScreen> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           if (mode == Mode.sos) ...[
             FilledButton.icon(
@@ -417,6 +444,7 @@ class _SafetyState extends State<SafetyScreen> {
           if (walk) input(destination, 'Destination', max: 150),
           if (walk || mode == Mode.twin)
             DropdownButtonFormField<int>(
+              isExpanded: true,
               initialValue: minutes,
               decoration: const InputDecoration(labelText: 'Duration'),
               items: [
@@ -524,6 +552,7 @@ class _SafetyState extends State<SafetyScreen> {
           if (busy) const LinearProgressIndicator(),
           if (status.isNotEmpty) Text(status),
         ],
+        ),
       ),
     );
   }

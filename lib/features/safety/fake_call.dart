@@ -17,7 +17,12 @@ class _FakeCallState extends State<FakeCall> {
           padding: const EdgeInsets.all(32),
           child: Column(
             children: [
-              const Icon(Icons.person_pin, size: 110, color: Colors.white70),
+              const CircleAvatar(
+                radius: 64,
+                backgroundColor: Color(0xff70455d),
+                child: Icon(Icons.person_outline, size: 72, color: Colors.white),
+              ),
+              const SizedBox(height: 24),
               const Text(
                 'Home',
                 style: TextStyle(color: Colors.white, fontSize: 36),
@@ -28,9 +33,10 @@ class _FakeCallState extends State<FakeCall> {
                     : 'Simulated incoming call',
                 style: const TextStyle(color: Colors.white70),
               ),
-              const SizedBox(height: 100),
+              const SizedBox(height: 64),
               Wrap(
-                spacing: 60,
+                spacing: 32,
+                runSpacing: 16,
                 children: [
                   IconButton.filled(
                     tooltip: 'End simulation',

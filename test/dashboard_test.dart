@@ -31,6 +31,7 @@ void main() {
           const MaterialApp(home: DashboardScreen(name: 'Rose')),
         );
         expect(find.text('Hello, Rose'), findsOneWidget);
+        expect(find.text('Happy Thoughts'), findsOneWidget);
         Future<void> tap(String label) async {
           final item = find.text(label);
           await tester.ensureVisible(item);
@@ -72,6 +73,7 @@ void main() {
         await tap('Home');
         expect(find.text('Hello, Rose'), findsOneWidget);
         expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
       } finally {
         FlutterError.onError = previousHandler;
       }

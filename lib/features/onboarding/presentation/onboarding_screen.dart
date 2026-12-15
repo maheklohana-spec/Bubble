@@ -242,7 +242,7 @@ class _Intro extends StatelessWidget {
                     ),
                     CircleAvatar(
                       radius: 76,
-                      backgroundColor: Colors.white,
+                      backgroundColor: BubbleTheme.blush,
                       child: index == 0
                           ? const BubbleLogo(size: 136)
                           : Icon(page.icon, size: 74, color: BubbleTheme.plum),
