@@ -20,7 +20,7 @@ void main() {
         tester.view.physicalSize = size;
         addTearDown(tester.view.reset);
         await tester.pumpWidget(const BubbleApp());
-        expect(find.text("Someone's always with you."), findsOneWidget);
+        expect(find.text('A little space for your safety.'), findsOneWidget);
         await tester.pump(const Duration(seconds: 2));
         await tester.pumpAndSettle();
         expect(find.text('Welcome to Bubble'), findsOneWidget);
