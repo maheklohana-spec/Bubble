@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:bubble/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:bubble/features/safety/repositories/safety_repository.dart';
+import 'package:bubble/features/protection/protection_screen.dart';
 
 void main() {
   test('SMS drafts cannot inject recipients', () {
@@ -40,6 +41,19 @@ void main() {
         'NCII Protection': 'Private incident notes',
       }.entries) {
         await tap(entry.key);
+        if (entry.key == 'NCII Protection') {
+          final protection = find.byType(ProtectionScreen);
+          expect(protection, findsOneWidget);
+          await tester.scrollUntilVisible(
+            find.text(entry.value),
+            180,
+            scrollable: find.descendant(
+              of: protection,
+              matching: find.byType(Scrollable),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
         expect(find.text(entry.value), findsOneWidget);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
