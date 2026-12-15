@@ -138,10 +138,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 22, 24, 20),
-                    child: FilledButton.icon(
+                    child: FilledButton(
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(double.infinity, 56),
                         foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
                       ),
                       onPressed: () {
                         if (last) {
@@ -150,22 +154,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           _go(_index + 1);
                         }
                       },
-                      iconAlignment: IconAlignment.end,
-                      icon: Icon(
-                        last
-                            ? Icons.person_outline
-                            : Icons.arrow_forward_rounded,
-                      ),
-                      label: Text(
-                        last
-                            ? 'Continue to account'
-                            : _index == 0
-                            ? 'Explore Bubble'
-                            : 'Next',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              last
+                                  ? 'Continue to account'
+                                  : _index == 0
+                                  ? 'Explore Bubble'
+                                  : 'Next',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(
+                            last
+                                ? Icons.person_outline
+                                : Icons.arrow_forward_rounded,
+                          ),
+                        ],
                       ),
                     ),
                   ),
