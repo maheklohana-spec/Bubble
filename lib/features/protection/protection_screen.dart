@@ -134,6 +134,7 @@ class _ProtectionState extends State<ProtectionScreen> {
           'Text only. No attachments. Use a post reference, never a direct image link. Notes use device secure storage. Anyone with access to this unlocked profile may read them. Device loss may erase them.',
         ),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: kind,
           items: [
             for (final k in [
@@ -141,7 +142,10 @@ class _ProtectionState extends State<ProtectionScreen> {
               'Blackmail',
               'Already shared',
             ])
-              DropdownMenuItem(value: k, child: Text(k)),
+              DropdownMenuItem(
+                value: k,
+                child: Text(k, overflow: TextOverflow.ellipsis),
+              ),
           ],
           onChanged: (v) => setState(() => kind = v!),
         ),
