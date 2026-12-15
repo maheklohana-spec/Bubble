@@ -89,22 +89,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           )
                         else
                           const BubbleLogo(size: 48),
-                        const Text(
-                          'Bubble',
-                          style: TextStyle(
-                            color: BubbleTheme.plum,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
+                        const Expanded(
+                          child: Text(
+                            'Bubble',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: BubbleTheme.plum,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                            ),
                           ),
                         ),
-                        const Spacer(),
-                        Semantics(
-                          label: 'Page ${_index + 1} of ${_pages.length}',
-                          liveRegion: true,
-                          child: ExcludeSemantics(
-                            child: Text(
-                              '0${_index + 1}  /  04',
-                              style: const TextStyle(color: BubbleTheme.plum),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Semantics(
+                            label: 'Page ${_index + 1} of ${_pages.length}',
+                            liveRegion: true,
+                            child: ExcludeSemantics(
+                              child: Align(
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  '0${_index + 1} / 04',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: BubbleTheme.plum,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
