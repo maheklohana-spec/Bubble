@@ -1,5 +1,6 @@
 import 'core/services/platform.dart';
 import 'features/dashboard/presentation/dashboard_screen.dart';
+import 'features/auth/presentation/account_screen.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:bubble/features/splash/presentation/splash_screen.dart';
@@ -22,11 +23,13 @@ class _AppEntryState extends State<AppEntry> {
       setState(() => _ready = true);
       if (signedIn) {
         final name = cloud!.auth.currentUser?.userMetadata?['name'];
+        final displayName = name is String ? name.trim() : '';
         Navigator.push(
           context,
           MaterialPageRoute<void>(
-            builder: (_) =>
-                DashboardScreen(name: name is String ? name : 'Member'),
+            builder: (_) => displayName.isEmpty
+                ? const AccountScreen(step: AccountStep.profile)
+                : DashboardScreen(name: displayName),
           ),
         );
       }

@@ -102,10 +102,12 @@ class _AccountScreenState extends State<AccountScreen> {
       }
       if (mounted && signedIn) {
         final name = api.currentUser?.userMetadata?['name'];
+        final displayName = name is String ? name.trim() : '';
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute<void>(
-            builder: (_) =>
-                DashboardScreen(name: name is String ? name : 'Member'),
+            builder: (_) => displayName.isEmpty
+                ? const AccountScreen(step: AccountStep.profile)
+                : DashboardScreen(name: displayName),
           ),
           (route) => route.isFirst,
         );
